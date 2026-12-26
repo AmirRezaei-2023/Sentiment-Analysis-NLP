@@ -1,42 +1,25 @@
 # Sentiment Analysis of Persian Product Reviews (Digikala)
 
-An introductory NLP project: predicting the 1–5 sentiment label of Persian customer reviews from Digikala using TF-IDF features and a Multinomial Naive Bayes classifier.
+Customer reviews hold a lot of information about how people experience products, but in the form of free, informal text. This project applies Natural Language Processing to real Persian reviews from Digikala, one of Iran's largest e-commerce platforms, to predict a sentiment label from 1 (most negative) to 5 (most positive).
+
+It covers the full path from raw text to a working classifier, with particular attention to the challenges of Persian user-generated content: informal writing, inconsistent characters and spelling, and noisy punctuation.
 
 ## Data
 
-9,537 reviews, each with a sentiment label from 1 (most negative) to 5 (most positive).
-
-| Label | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|
-| Reviews | 1,116 | 1,726 | 1,331 | 2,178 | 3,186 |
-
-The dataset file (`dataset_ml_final.csv`) is not included in this repository.
+9,537 customer reviews, each with a five-level sentiment label. The dataset file (`dataset_ml_final.csv`) is not included in this repository.
 
 ## Pipeline
 
-1. **Class balancing:** every class is resampled to 1,907 reviews.
-2. **Preprocessing:** normalization with [Hazm](https://github.com/roshan-research/hazm), removal of punctuation, Latin characters and repeated letters, and stop-word filtering.
-3. **Features:** TF-IDF (unigrams).
-4. **Model:** Multinomial Naive Bayes, 80/20 train–test split.
+1. **Exploration:** inspecting the distribution of sentiment labels.
+2. **Class balancing:** resampling each class to the same size.
+3. **Preprocessing:** normalization with [Hazm](https://github.com/roshan-research/hazm), text cleaning and Persian stop-word filtering.
+4. **Features:** TF-IDF representation.
+5. **Model:** Multinomial Naive Bayes classifier.
+6. **Evaluation:** accuracy and confusion matrix, followed by a prediction on a new sentence.
 
-## Result
+## Tools
 
-Test accuracy: **69.95%**.
-
-> **This figure is optimistically biased.** Minority classes were oversampled with replacement, and TF-IDF was fitted, *before* the train–test split. Copies of the same review can therefore appear in both sets.
-
-## Known limitations
-
-- Data leakage, as described above.
-- Negation is handled poorly. For example, «بد نبود خوب بود» (“it wasn’t bad, it was good”) is predicted as 1.
-- Only one model is evaluated, and only accuracy is reported.
-
-## Planned improvements
-
-- Split first, then oversample and fit TF-IDF on the training set only.
-- Report macro-F1 and per-class metrics.
-- Compare against Logistic Regression, with unigrams and bigrams.
-- Try a Persian transformer model such as ParsBERT.
+Python, pandas, NumPy, scikit-learn, Hazm, Matplotlib, seaborn
 
 ## Running the notebook
 
